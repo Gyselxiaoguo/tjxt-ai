@@ -16,6 +16,12 @@
         <maven.compiler.target>17</maven.compiler.target>
     </properties>
     <dependencies>
+        <!--修复gateway所加的依赖，但运行时还是有错-->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>com.tianji</groupId>
             <artifactId>tj-auth-gateway-sdk</artifactId>

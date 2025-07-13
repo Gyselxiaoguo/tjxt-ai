@@ -77,7 +77,6 @@ public class PointsBoardPersistentHandler {
             // 5.翻页
             pageNo+=total;
         }
-
         TableInfoContext.remove();
     }
 
@@ -89,5 +88,12 @@ public class PointsBoardPersistentHandler {
         String key = RedisConstants.POINTS_BOARD_KEY_PREFIX + time.format(DateUtils.POINTS_BOARD_SUFFIX_FORMATTER);
         // 3.删除
         redisTemplate.unlink(key);
+    }
+
+    @XxlJob("test")
+    public void test(){
+        System.out.println("--------------------$------------------------");
+        System.out.println("--------------------$------------------------");
+        System.out.println("--------------------$------------------------");
     }
 }

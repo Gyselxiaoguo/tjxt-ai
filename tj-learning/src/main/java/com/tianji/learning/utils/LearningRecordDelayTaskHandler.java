@@ -31,12 +31,19 @@ public class LearningRecordDelayTaskHandler {
     private final ILearningLessonService lessonService;
     private final DelayQueue<DelayTask<RecordTaskData>> queue = new DelayQueue<>();
     private final static String RECORD_KEY_TEMPLATE = "learning:record:{}";
-    private static volatile boolean begin = true;
+    private static volatile boolean begin = true;  //volatile 保证多线程下变量的「内存可见性」
 
+    /**
+     * 项目初始化完成后，异步启动一个独立线程，持续执行延迟任务
+     */
     @PostConstruct
     public void init(){
         CompletableFuture.runAsync(this::handleDelayTask);
     }
+
+    /**
+     * Bean 被销毁、应用停止 / 关闭前，自动执行 destroy() 方法。
+     */
     @PreDestroy
     public void destroy(){
         begin = false;
@@ -76,6 +83,10 @@ public class LearningRecordDelayTaskHandler {
         }
     }
 
+    /**
+     * 可以添加播放记录到Redis，并添加一个延迟检测任务到DelayQueue
+     * @param record
+     */
     public void addLearningRecordTask(LearningRecord record){
         // 1.添加数据到Redis缓存
         writeRecordCache(record);

@@ -118,7 +118,7 @@ public class PointsBoardServiceImpl extends ServiceImpl<PointsBoardMapper, Point
             return CollUtils.emptyList();
         }
         // 3.封装
-        int rank = from + 1;
+        int rank = from + 1;    //每页第一个用户的积分排名
         List<PointsBoard> list = new ArrayList<>(tuples.size());
         for (ZSetOperations.TypedTuple<String> tuple : tuples) {
             String userId = tuple.getValue();

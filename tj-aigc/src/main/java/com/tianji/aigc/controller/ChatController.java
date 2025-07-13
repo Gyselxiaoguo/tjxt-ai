@@ -1,0 +1,46 @@
+package com.tianji.aigc.controller;
+
+import com.tianji.aigc.dto.ChatDTO;
+import com.tianji.aigc.service.ChatService;
+import com.tianji.aigc.vo.ChatEventVO;
+import com.tianji.aigc.vo.TemplateVO;
+import com.tianji.common.annotations.NoWrapper;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+import reactor.core.publisher.Flux;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/chat")
+@Slf4j
+public class ChatController {
+    private final ChatService chatService;
+    private final static TemplateVO TEMPLATE_VO=new TemplateVO();
+    /**
+     * 聊天
+     * @param dto
+     * @return
+     */
+    @NoWrapper
+    @PostMapping(produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<ChatEventVO> chat(@RequestBody ChatDTO dto){
+        return chatService.chat(dto.getQuestion(),dto.getSessionId());
+    }
+
+    @PostMapping("/stop")
+    public void stop(@RequestParam("sessionId") String sessionId) {
+        this.chatService.stop(sessionId);
+    }
+
+    @PostMapping("/text")
+    public String chatText(@RequestBody String question) {
+        return this.chatService.chatText(question);
+    }
+
+    @GetMapping("/templates")
+    public TemplateVO getTemplates() {
+        return TEMPLATE_VO;
+    }
+}
